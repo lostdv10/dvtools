@@ -11,7 +11,7 @@ $py = 'H:\ProgramData\anaconda3\python.exe'
 
 ## 安装和维护
 
-在项目根目录用全局 uv 预览依赖变动。共享环境使用已安装的兼容版本，uv.lock 记录独立解析的版本。
+在项目根目录用全局 uv 预览依赖变动。共享环境复用已安装的兼容版本，无需锁文件。
 
 ```powershell
 $py = 'H:\ProgramData\anaconda3\python.exe'
