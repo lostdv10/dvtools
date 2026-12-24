@@ -4,3 +4,5 @@ __pycache__/
 dist/
 *.py[cod]
 /uv.lock
+*.egg-info/
+build/

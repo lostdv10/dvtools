@@ -5,17 +5,21 @@ requires-python = ">=3.12,<3.15"
 dependencies = ["typer>=0.16", "PySide6>=6.8"]
 
 [project.scripts]
-dvtools = "dvtools.cli:app"
+dvtools = "cli:app"
 
 [project.gui-scripts]
-dvtools-gui = "dvtools.gui:main"
+dvtools-gui = "gui:main"
 
 [dependency-groups]
 dev = ["pytest>=8"]
 
 [build-system]
-requires = ["uv_build>=0.9,<0.15"]
-build-backend = "uv_build"
+requires = ["setuptools>=64"]
+build-backend = "setuptools.build_meta"
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
+
+[tool.setuptools]
+py-modules = ["cli", "gui"]
+packages = ["scripts", "ui"]

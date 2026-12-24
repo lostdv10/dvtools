@@ -29,4 +29,29 @@ Copy-Item "$env:APPDATA\Python\Python313\Scripts\dvtools*.exe" "$HOME\.local\bin
 
 ## 开发
 
-在 `src/dvtools/core/` 中编写独立的 Python 逻辑，在 `cli.py` 和 `gui.py` 中分别处理输入和显示。文本统计示例的字符数包含换行符，末尾换行不会额外增加一行。测试位于 `tests/`，GUI 测试使用 Qt 离屏模式。
+根目录的 `cli.py` 和 `gui.py` 分别是命令行和桌面入口。用 `& $py cli.py --help` 或 `& $py gui.py` 可直接运行。共享逻辑和独立脚本放在 `scripts/`，如 `text_stats.py` 和 `rename.py`。界面组件放在 `ui/`，如 `rename_panel.py`。文本统计示例的字符数包含换行符，末尾换行不会额外增加一行。测试位于 `tests/`，GUI 测试使用 Qt 离屏模式。
+
+## 批量改名
+
+运行 `dvtools-gui`，选择「音乐改名」或「连字符加空格」，选择目录预览，检查后点击「执行改名」并确认。
+
+```powershell
+dvtools rename-music "D:\Music" --dry-run
+dvtools dash-spaces "D:\Files" --dry-run
+```
+
+省略目录使用当前目录。去掉 `--dry-run` 后会在预览结束时询问是否执行，默认取消。只处理当前层普通文件，跳过符号链接、目标已存在和目标重名的项目。失败不会回滚已成功的改名。
+
+- 音乐改名支持 MP3、FLAC、WAV、M4A、OGG、AAC，保留扩展名大小写。按第一个半角连字符拆分，例如 `作者-歌名-Live.FLAC` → `歌名-Live - 作者.FLAC`。无法判断原顺序，作者名有连字符或重复运行时请仔细检查。
+- 连字符加空格适用于所有文件，例如 `A-B-C.txt` → `A - B - C.txt`。只要一侧已有空白就保留原样。
+
+## 书架清单导出
+
+独立脚本只需 Python 标准库。在项目目录执行以下命令。
+
+```powershell
+python scripts/export_bookshelf.py "D:\资料\bookshelf.json"
+python scripts/export_bookshelf.py "D:\资料\bookshelf.json" -o "本月书单.txt"
+```
+
+省略输入路径时读取当前目录的 bookshelf.json。默认在备份旁生成同名 TXT，不覆盖已有文件。输入应为 JSON 数组，每项包含 name，可选 author。按原顺序保留重复记录，作者缺失时留空，每行格式为 `书名 - 作者 : `。

@@ -1,8 +1,8 @@
 import pytest
 from typer.testing import CliRunner
 
-from dvtools.cli import app
-from dvtools.core import TextStats, analyze
+from cli import app
+from scripts.text_stats import TextStats, analyze
 
 
 @pytest.mark.parametrize(
@@ -27,7 +27,7 @@ def test_cli() -> None:
 def test_gui(monkeypatch: pytest.MonkeyPatch) -> None:
     # 创建 Qt 应用前启用离屏模式，测试时无需弹出窗口。
     monkeypatch.setenv("QT_QPA_PLATFORM", "offscreen")
-    from dvtools.gui import MainWindow, QApplication
+    from gui import MainWindow, QApplication
 
     application = QApplication.instance() or QApplication([])
     window = MainWindow()
